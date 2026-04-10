@@ -6,8 +6,9 @@ En enkel nettside for å vise og behandle filmer fra en MySQL-database. Nettside
 
 - **Frontend:** HTML, CSS, Bootstrap 5, JavaScript
 - **Backend:** Node.js, Express.js
-- **Database:** MySQL
+- **Database:** MySQL (via WAMP Server)
 - **Ikoner:** Font Awesome 6
+- **Lokal server:** WAMP Server (Windows, Apache, MySQL, PHP)
 
 ## Prosjektstruktur
 
@@ -59,106 +60,121 @@ Databasen inneholder to tabeller med en relasjon mellom dem:
 ### Forutsetninger
 
 - [Node.js](https://nodejs.org/) (v18 eller nyere)
-- [MySQL](https://dev.mysql.com/downloads/) installert og kjørende
-- [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) (anbefalt for å administrere databasen)
+- [WAMP Server](https://www.wampserver.com/) installert og kjørende (gir deg MySQL lokalt)
 
-### Steg 1 — Klon prosjektet
+### Steg 1 — Start WAMP Server
+
+1. Start **WAMP Server** fra skrivebordet eller Start-menyen.
+2. Vent til WAMP-ikonet i systemstatusfeltet (ved klokken) blir **grønt**. Grønt betyr at alle tjenester (Apache og MySQL) kjører.
+3. Hvis ikonet er **oransje** eller **rødt**, høyreklikk på det og velg **Restart All Services**.
+
+> **Viktig:** WAMP må kjøre med grønt ikon hele tiden mens du bruker nettsiden. MySQL-databasen er en del av WAMP.
+
+### Steg 2 — Klon prosjektet
 
 ```bash
 git clone <din-repo-url>
 cd Filmdatabase-Skole
 ```
 
-### Steg 2 — Sett opp databasen (se veiledning nedenfor)
+### Steg 3 — Sett opp databasen via phpMyAdmin
 
-Kjør filen `database.sql` i MySQL Workbench for å opprette databasen og testdataene.
+WAMP kommer med **phpMyAdmin** — et nettbasert verktøy for å administrere MySQL-databaser.
 
-### Steg 3 — Konfigurer databasetilkobling
+1. Åpne nettleseren og gå til [http://localhost/phpmyadmin](http://localhost/phpmyadmin).
+2. Logg inn med:
+   - **Brukernavn:** `root`
+   - **Passord:** *(la feltet stå tomt — WAMP har som standard ingen passord for root)*
+3. Klikk på **SQL**-fanen i toppmenyen.
+4. Kopier alt innholdet fra filen `database.sql` og lim det inn i SQL-feltet.
+5. Klikk **Kjør** (eller **Go**).
+6. Du skal nå se `FilmDatabase` i venstre panel med tabellene `Film` og `Sjanger`.
 
-Åpne `server.js` og endre passord-feltet til ditt MySQL root-passord:
+**Alternativt — Importer filen direkte:**
+1. Klikk på **Import**-fanen i phpMyAdmin.
+2. Klikk **Velg fil** og naviger til `database.sql` i prosjektmappen.
+3. Klikk **Kjør** (eller **Go**).
+
+### Steg 4 — Konfigurer databasetilkobling
+
+Åpne `server.js` og sjekk at databaseinnstillingene matcher WAMP-oppsettet ditt:
 
 ```javascript
 const pool = mysql.createPool({
     host: 'localhost',
     user: 'root',
-    password: 'DITT_PASSORD_HER',   // <-- endre dette
+    password: '',              // WAMP bruker som standard tomt passord
     database: 'FilmDatabase'
 }).promise();
 ```
 
-### Steg 4 — Installer avhengigheter
+> **Merk:** WAMP sin MySQL bruker som standard brukernavn `root` med **tomt passord**. Hvis du har endret passordet, skriv det inn i `password`-feltet.
+
+### Steg 5 — Installer avhengigheter
+
+Åpne en terminal/kommandolinje i prosjektmappen og kjør:
 
 ```bash
 npm install
 ```
 
-### Steg 5 — Start serveren
+### Steg 6 — Start serveren
 
 ```bash
 npm start
 ```
 
-### Steg 6 — Åpne nettsiden
+Du skal se meldingen: `Server kjører på http://localhost:3000`
 
-Gå til [http://localhost:3000](http://localhost:3000) i nettleseren.
+### Steg 7 — Åpne nettsiden
+
+Gå til [http://localhost:3000](http://localhost:3000) i nettleseren. Du skal se 17 filmer i tabellen.
 
 ---
 
-## Veiledning: Koble til MySQL Workbench
+## Veiledning: Bruke MySQL Workbench med WAMP
 
-Her er en steg-for-steg veiledning for å sette opp databasen via MySQL Workbench.
+Hvis du foretrekker MySQL Workbench fremfor phpMyAdmin, kan du koble den til WAMP sin MySQL-server:
 
 ### 1. Åpne MySQL Workbench
 
 Start MySQL Workbench fra skrivebordet eller Start-menyen.
 
-### 2. Koble til MySQL-serveren
+### 2. Opprett ny tilkobling
 
-- Klikk på **Local instance MySQL** (eller din tilkobling) på startsiden.
-- Skriv inn passordet ditt hvis du blir bedt om det (dette er passordet du satte da du installerte MySQL).
-- Klikk **OK** for å koble til.
+1. Klikk **+** ved siden av «MySQL Connections» på startsiden.
+2. Fyll inn:
+   - **Connection Name:** `WAMP Server` (valgfritt navn)
+   - **Hostname:** `localhost`
+   - **Port:** `3306`
+   - **Username:** `root`
+   - **Password:** Klikk **Store in Vault** og la feltet stå tomt (eller skriv passordet hvis du har satt et)
+3. Klikk **Test Connection** — du skal se «Successfully made the MySQL connection».
+4. Klikk **OK** for å lagre.
 
-> **Huskeregel:** Brukernavnet er vanligvis `root`, og passordet er det du valgte under MySQL-installasjonen.
+> **Merk:** WAMP må kjøre (grønt ikon) for at MySQL Workbench skal kunne koble til.
 
 ### 3. Kjør SQL-filen
 
-**Metode A — Åpne filen direkte:**
-1. Klikk **File** → **Open SQL Script...** i menyen.
-2. Naviger til prosjektmappen og velg `database.sql`.
-3. Klikk **Open**.
-4. Klikk på **lyn-ikonet** (⚡) i verktøylinjen, eller trykk `Ctrl + Shift + Enter` for å kjøre hele scriptet.
+1. Dobbeltklikk på den nye tilkoblingen for å åpne den.
+2. Klikk **File** → **Open SQL Script...** og velg `database.sql`.
+3. Klikk på **lyn-ikonet** (⚡) eller trykk `Ctrl + Shift + Enter` for å kjøre hele scriptet.
 
-**Metode B — Kopier og lim inn:**
-1. Åpne en ny Query-fane med **File** → **New Query Tab** (eller `Ctrl + T`).
-2. Kopier alt innholdet fra `database.sql` og lim det inn.
-3. Klikk ⚡ eller trykk `Ctrl + Shift + Enter`.
-
-### 4. Verifiser at databasen ble opprettet
+### 4. Verifiser databasen
 
 1. I venstre panel (Navigator), klikk på **Schemas**-fanen.
-2. Klikk på **oppdater-ikonet** (🔄) hvis `FilmDatabase` ikke vises.
+2. Klikk på oppdater-ikonet hvis `FilmDatabase` ikke vises.
 3. Du skal nå se `FilmDatabase` med tabellene `Film` og `Sjanger`.
 4. Høyreklikk på `Film`-tabellen → **Select Rows – Limit 1000** for å se testdataene.
 
-### 5. Finn ditt passord og koble appen
+---
 
-Passordet du brukte i steg 2 er det samme du skal sette i `server.js`:
+## Feilsøking
 
-```javascript
-password: 'ditt_mysql_passord'
-```
-
-Hvis du ikke husker passordet:
-- **Windows:** Åpne MySQL Installer → Reconfigure MySQL Server → sett nytt passord.
-- **Mac:** Kjør `mysql -u root -p` i terminal og skriv passordet.
-
-### 6. Test at alt fungerer
-
-1. Lagre endringen i `server.js`.
-2. Kjør `npm start` i terminalen.
-3. Åpne [http://localhost:3000](http://localhost:3000) — du skal se 17 filmer i tabellen.
-
-> **Vanlige feil:**
-> - `ECONNREFUSED` — MySQL-serveren kjører ikke. Start den via MySQL Workbench (Server → Startup/Shutdown) eller Windows Services.
-> - `Access denied` — Feil passord i `server.js`. Dobbeltsjekk at det matcher MySQL-passordet ditt.
-> - `Unknown database` — Du har ikke kjørt `database.sql` ennå. Gå tilbake til steg 3.
+| Feilmelding | Årsak | Løsning |
+|-------------|-------|---------|
+| `ECONNREFUSED` | MySQL kjører ikke | Sjekk at WAMP-ikonet er grønt. Høyreklikk → Restart All Services. |
+| `Access denied` | Feil passord | WAMP bruker som standard tomt passord. Sjekk `server.js`. |
+| `Unknown database 'FilmDatabase'` | Databasen er ikke opprettet | Kjør `database.sql` i phpMyAdmin eller MySQL Workbench. |
+| `Port 3306 in use` | En annen MySQL-instans kjører | Stopp andre MySQL-tjenester via Windows Services (`services.msc`). |
+| WAMP-ikonet er oransje | En tjeneste startet ikke | Høyreklikk WAMP → Apache/MySQL → Service → Start. Sjekk at port 80 ikke er i bruk. |
