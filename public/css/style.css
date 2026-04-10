@@ -1,0 +1,252 @@
+/* ===================================================
+   FILMDATABASEN — Custom Theme
+   Mork kino-estetikk med unike nyanser per side
+   =================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ===== FELLES ===== */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    transition: background-color 0.3s ease;
+}
+
+main {
+    flex: 1;
+}
+
+.navbar {
+    background-color: #1a1a2e !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    padding: 0.8rem 0;
+}
+
+.navbar-brand {
+    color: #e09f3e !important;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s;
+}
+
+.navbar-brand:hover {
+    opacity: 0.85;
+}
+
+.nav-link {
+    color: #b0b0c0 !important;
+    font-weight: 500;
+    transition: color 0.2s;
+    margin-left: 0.5rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #e09f3e !important;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 1.8rem;
+}
+
+h1 i {
+    font-size: 1.5rem;
+}
+
+.card {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #444;
+}
+
+.form-label i {
+    color: #888;
+}
+
+.btn {
+    font-weight: 500;
+    border-radius: 6px;
+    padding: 0.5rem 1.2rem;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.alert {
+    border-radius: 8px;
+    border: none;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+    margin-top: auto;
+    padding: 1.2rem 0;
+    background-color: #1a1a2e;
+    color: #6a6a7a;
+    text-align: center;
+    font-size: 0.85rem;
+    letter-spacing: 0.3px;
+}
+
+/* ===== INDEX — BLAA NYANSER ===== */
+
+.page-index {
+    background-color: #eef2f7;
+}
+
+.page-index h1 {
+    color: #16213e;
+}
+
+.page-index .btn-add-film {
+    background-color: #16213e;
+    border-color: #16213e;
+    color: #fff;
+    padding: 0.6rem 1.4rem;
+}
+
+.page-index .btn-add-film:hover {
+    background-color: #1e2d4f;
+}
+
+.page-index .table thead th {
+    background-color: #16213e;
+    color: #e0e6ed;
+    border: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.9rem 1rem;
+}
+
+.page-index .table tbody td {
+    padding: 0.8rem 1rem;
+    vertical-align: middle;
+    color: #2c3e50;
+}
+
+.page-index .table-hover tbody tr:hover {
+    background-color: #d6e4f0;
+}
+
+.page-index .table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.page-index .badge-sjanger {
+    background-color: #4a6fa5;
+    color: #fff;
+    font-weight: 500;
+    font-size: 0.78rem;
+    padding: 0.35em 0.7em;
+    border-radius: 20px;
+}
+
+/* ===== ADD — GROENNE NYANSER ===== */
+
+.page-add {
+    background-color: #eef7f0;
+}
+
+.page-add h1 {
+    color: #2d6a4f;
+}
+
+.page-add .card {
+    border-top: 4px solid #2d6a4f;
+}
+
+.page-add .btn-save {
+    background-color: #2d6a4f;
+    border-color: #2d6a4f;
+    color: #fff;
+}
+
+.page-add .btn-save:hover {
+    background-color: #236b43;
+    border-color: #236b43;
+}
+
+.page-add .form-control:focus,
+.page-add .form-select:focus {
+    border-color: #52b788;
+    box-shadow: 0 0 0 0.2rem rgba(82, 183, 136, 0.25);
+}
+
+/* ===== EDIT — GYLNE / AMBER NYANSER ===== */
+
+.page-edit {
+    background-color: #fdf6e3;
+}
+
+.page-edit h1 {
+    color: #b8860b;
+}
+
+.page-edit .card {
+    border-top: 4px solid #e09f3e;
+}
+
+.page-edit .btn-save {
+    background-color: #e09f3e;
+    border-color: #e09f3e;
+    color: #1a1a2e;
+    font-weight: 600;
+}
+
+.page-edit .btn-save:hover {
+    background-color: #c88a2e;
+    border-color: #c88a2e;
+}
+
+.page-edit .form-control:focus,
+.page-edit .form-select:focus {
+    border-color: #e09f3e;
+    box-shadow: 0 0 0 0.2rem rgba(224, 159, 62, 0.25);
+}
+
+/* ===== DELETE MODAL ===== */
+
+.modal-content {
+    border-radius: 10px;
+    border: none;
+    overflow: hidden;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .table {
+        font-size: 0.85rem;
+    }
+
+    .btn-sm {
+        padding: 0.3rem 0.5rem;
+        font-size: 0.75rem;
+    }
+}
