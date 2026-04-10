@@ -13,7 +13,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 const pool = mysql.createPool({
     host: 'localhost',
     user: 'root',
-    password: '',
+    password: 'Bolle.er.godt',
     database: 'filmdatabase'
 }).promise();
 
