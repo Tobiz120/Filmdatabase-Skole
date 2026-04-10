@@ -4,7 +4,7 @@ const filmId = params.get('id');
 document.addEventListener('DOMContentLoaded', () => {
     if (!filmId) {
         showAlert('Ingen film-ID oppgitt. Går tilbake...', 'danger');
-        setTimeout(() => window.location.href = 'index.html', 1500);
+        setTimeout(() => window.location.href = 'manage.html', 1500);
         return;
     }
 
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
             showAlert(`"${data.Tittel}" ble oppdatert!`, 'success');
 
             setTimeout(() => {
-                window.location.href = 'index.html';
+                window.location.href = 'manage.html';
             }, 1200);
 
         } catch (err) {

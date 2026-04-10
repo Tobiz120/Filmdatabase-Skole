@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
             showAlert(`"${data.Tittel}" ble lagt til!`, 'success');
 
             setTimeout(() => {
-                window.location.href = 'index.html';
+                window.location.href = 'manage.html';
             }, 1200);
 
         } catch (err) {

@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Filmdatabasen — Alle Filmer</title>
+    <title>Filmdatabasen — Hjem</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="page-index">
+<body class="page-landing">
 
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
@@ -26,6 +26,11 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" href="manage.html">
+                            <i class="fas fa-table me-1"></i>Administrer
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="add.html">
                             <i class="fas fa-plus-circle me-1"></i>Legg til film
                         </a>
@@ -35,72 +40,73 @@
         </div>
     </nav>
 
-    <main class="container mt-4 mb-5">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div>
-                <h1><i class="fas fa-clapperboard me-2"></i>Alle Filmer</h1>
-                <p class="text-muted mb-0">Oversikt over alle filmer i databasen</p>
-            </div>
-            <a href="add.html" class="btn btn-add-film d-none d-md-inline-flex align-items-center">
-                <i class="fas fa-plus me-2"></i>Ny film
-            </a>
-        </div>
-
-        <div id="alert-container"></div>
-
-        <div class="card">
-            <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-hover mb-0">
-                        <thead>
-                            <tr>
-                                <th>Tittel</th>
-                                <th>Spilletid</th>
-                                <th>År</th>
-                                <th>Regissør</th>
-                                <th>Sjanger</th>
-                                <th class="text-center">Handlinger</th>
-                            </tr>
-                        </thead>
-                        <tbody id="film-table-body">
-                            <tr>
-                                <td colspan="6" class="text-center py-4">
-                                    <div class="spinner-border text-primary" role="status">
-                                        <span class="visually-hidden">Laster...</span>
-                                    </div>
-                                    <p class="mt-2 text-muted">Henter filmer...</p>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="hero-title">Velkommen til Filmdatabasen</h1>
+            <p class="hero-subtitle">Utforsk, administrer og oppdag filmer fra vår samling</p>
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <a href="manage.html" class="btn btn-hero-primary">
+                    <i class="fas fa-table me-2"></i>Administrer filmer
+                </a>
+                <a href="add.html" class="btn btn-hero-secondary">
+                    <i class="fas fa-plus me-2"></i>Legg til ny film
+                </a>
             </div>
         </div>
+    </section>
 
-        <div class="mt-3 text-muted small" id="film-count"></div>
-    </main>
-
-    <!-- Bekreft slett-modal -->
-    <div class="modal fade" id="deleteModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header bg-danger text-white">
-                    <h5 class="modal-title"><i class="fas fa-exclamation-triangle me-2"></i>Bekreft sletting</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+    <!-- Stats Section -->
+    <section class="container mb-5">
+        <div class="row g-4" id="stats-row">
+            <div class="col-md-4">
+                <div class="stat-card text-center">
+                    <i class="fas fa-film stat-icon"></i>
+                    <div class="stat-number" id="stat-filmer">—</div>
+                    <div class="stat-label">Filmer</div>
                 </div>
-                <div class="modal-body">
-                    <p>Er du sikker på at du vil slette <strong id="delete-film-title"></strong>?</p>
-                    <p class="text-muted small mb-0">Denne handlingen kan ikke angres.</p>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card text-center">
+                    <i class="fas fa-masks-theater stat-icon"></i>
+                    <div class="stat-number" id="stat-sjangre">—</div>
+                    <div class="stat-label">Sjangre</div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Avbryt</button>
-                    <button type="button" class="btn btn-danger" id="confirm-delete-btn">
-                        <i class="fas fa-trash me-1"></i>Slett
-                    </button>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card text-center">
+                    <i class="fas fa-video stat-icon"></i>
+                    <div class="stat-number" id="stat-regissorer">—</div>
+                    <div class="stat-label">Regissører</div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
+
+    <!-- Filter -->
+    <section class="container mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <h2 class="section-title mb-0"><i class="fas fa-fire me-2"></i>Filmsamlingen</h2>
+            <div class="d-flex gap-2 align-items-center">
+                <select class="form-select form-select-sm filter-select" id="sjanger-filter">
+                    <option value="all">Alle sjangre</option>
+                </select>
+                <input type="text" class="form-control form-control-sm search-input" id="search-input" placeholder="Søk etter film...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Film Cards Grid -->
+    <section class="container mb-5">
+        <div class="row g-4" id="film-grid">
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border text-light" role="status">
+                    <span class="visually-hidden">Laster...</span>
+                </div>
+                <p class="mt-2 text-muted">Henter filmer...</p>
+            </div>
+        </div>
+    </section>
 
     <footer>
         <div class="container">
@@ -109,6 +115,6 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/landing.js"></script>
 </body>
 </html>
